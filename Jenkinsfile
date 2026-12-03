@@ -11,9 +11,10 @@ pipeline {
         }
 
         stage('Validate Python') {
-            steps {
-                bat 'python -m compileall -q app.py'
-            }
+    steps {
+        bat '"C:\\Users\\ladyb\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m compileall -q app.py'
+    }
+}
         }
 
         stage('Validate Docker') {
