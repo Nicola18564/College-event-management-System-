@@ -24,7 +24,18 @@ pipeline {
 
         stage('Deploy Application') {
             steps {
-                bat 'docker compose up -d'
+                withCredentials([file(credentialsId: 'event-env-file', variable: 'ENV_FILE')]) {
+                    bat '''
+                        copy /Y "%ENV_FILE%" .env
+                        if errorlevel 1 exit /b 1
+                    '''
+
+                    bat 'docker compose up -d --force-recreate'
+
+                    bat '''
+                        docker compose ps
+                    '''
+                }
             }
         }
 
@@ -46,6 +57,10 @@ pipeline {
     }
 
     post {
+        always {
+            bat 'if exist .env del /Q .env'
+        }
+
         success {
             echo 'CI/CD Pipeline completed successfully!'
         }
