@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>Campus Events</h2>
+        <a href="/">Home</a>
+        <a href="/participants">Participants</a>
+    </nav>
+
+    <header class="hero">
+        <h1>Discover. Participate. Celebrate.</h1>
+        <p>Explore upcoming events at our college.</p>
+    </header>
+
+    <main class="container">
+        <h2>Upcoming Events</h2>
+
+        <div class="events">
+            {% for event in events %}
+            <div class="event-card">
+                <h3>{{ event.name }}</h3>
+                <p>{{ event.description }}</p>
+                <p><strong>Date:</strong> {{ event.event_date }}</p>
+                <p><strong>Venue:</strong> {{ event.venue }}</p>
+                <a class="btn" href="{{ url_for('register', event_id=event.id) }}">
+                    Register Now
+                </a>
+            </div>
+            {% else %}
+            <p>No events available currently.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>College Event Registration System</footer>
+</body>
+</html>

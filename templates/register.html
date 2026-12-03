@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>Campus Events</h2>
+        <a href="/">Home</a>
+        <a href="/participants">Participants</a>
+    </nav>
+
+    <main class="form-container">
+        <h2>Register for {{ event.name }}</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" id="registrationForm">
+            <label>Student Name</label>
+            <input type="text" name="name" required maxlength="100">
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>USN</label>
+            <input type="text" name="usn" required maxlength="30">
+
+            <button type="submit" class="btn">Submit Registration</button>
+        </form>
+
+        <p><a href="/">Back to Events</a></p>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

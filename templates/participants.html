@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Participants</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>Campus Events</h2>
+        <a href="/">Home</a>
+        <a href="/participants">Participants</a>
+    </nav>
+
+    <main class="container">
+        <h1>Registered Participants</h1>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>USN</th>
+                        <th>Event</th>
+                        <th>Registration Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.student_name }}</td>
+                        <td>{{ record.email }}</td>
+                        <td>{{ record.usn }}</td>
+                        <td>{{ record.event_name }}</td>
+                        <td>{{ record.registered_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No registrations yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
