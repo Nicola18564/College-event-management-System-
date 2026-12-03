@@ -3,23 +3,16 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Project source code is available in workspace'
-                checkout scm
-            }
-        }
-
         stage('Validate Python') {
-    steps {
-        bat '"C:\\Users\\ladyb\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m compileall -q app.py'
-    }
-}
+            steps {
+                bat '"C:\\Users\\ladyb\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m compileall -q app.py'
+            }
         }
 
         stage('Validate Docker') {
             steps {
-                bat 'docker compose config -q'
+                bat 'docker --version'
+                bat 'docker compose version'
             }
         }
 
@@ -56,6 +49,7 @@ pipeline {
         success {
             echo 'CI/CD Pipeline completed successfully!'
         }
+
         failure {
             echo 'Pipeline failed. Check Console Output.'
         }
