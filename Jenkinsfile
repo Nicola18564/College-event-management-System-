@@ -39,20 +39,39 @@ pipeline {
             }
         }
 
-        stage('Verify Deployment') {
-            steps {
-                powershell '''
+        
+stage('Verify Deployment') {
+    steps {
+        powershell '''
+            $success = $false
+
+            for ($i = 1; $i -le 12; $i++) {
+                try {
                     $response = Invoke-WebRequest `
+                        -UseBasicParsing `
                         -Uri "http://localhost:5000/health" `
-                        -TimeoutSec 60
+                        -TimeoutSec 10
 
-                    if ($response.StatusCode -ne 200) {
-                        throw "Health check failed"
+                    if ($response.StatusCode -eq 200) {
+                        Write-Host "Application health check passed!"
+                        Write-Host $response.Content
+                        $success = $true
+                        break
                     }
-
-                    Write-Host "Application deployed successfully!"
-                '''
+                }
+                catch {
+                    Write-Host "Waiting for application... Attempt $i of 12"
+                    Start-Sleep -Seconds 5
+                }
             }
+
+            if (-not $success) {
+                throw "Application health check failed after retries."
+            }
+        '''
+    }
+}
+
         }
     }
 
